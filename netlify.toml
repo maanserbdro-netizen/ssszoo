@@ -1,0 +1,16 @@
+# إعدادات Netlify — موقع ثابت بلا خطوة بناء
+# عند النشر من مستودع Git: انشر جذر المستودع كما هو.
+[build]
+  publish = "."
+  command = ""
+
+# منع تخزين Service Worker مؤقتاً حتى تصل التحديثات بسرعة
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"

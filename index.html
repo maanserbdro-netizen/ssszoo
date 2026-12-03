@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>قلم — اكتب بصوتك وصدّر إلى Word</title>
+  <meta name="description" content="تطبيق عربي للكتابة بالصوت: إملاء مباشر، تفريغ الملفات الصوتية، تنسيق العناوين والألوان، وتصدير بحثك إلى ملف Word جاهز.">
+  <meta name="theme-color" content="#0b5248">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="قلم">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===================== الرئيسية ===================== -->
+    <section class="screen" id="screen-home">
+      <div class="home-scroll">
+        <header class="home-top">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                <path d="M5 11a7 7 0 0 0 14 0"></path>
+                <path d="M12 18v3"></path>
+              </svg>
+            </span>
+            <span class="brand-name">قلم</span>
+          </div>
+          <button class="icon-btn" id="home-settings" aria-label="إعدادات التطبيق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.97 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.12.34.4.62.74.74H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.26Z"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="hero">
+          <div class="hero-art" aria-hidden="true">
+            <span class="hero-ring r1"></span>
+            <span class="hero-ring r2"></span>
+            <span class="hero-ring r3"></span>
+          </div>
+          <span class="hero-badge">الكتابة الصوتية <span>←</span> Word</span>
+          <h1>اكتب بحثك بصوتك،<br><em>وننسّقه في Word.</em></h1>
+          <p>إملاء عربي مباشر، تفريغ للملفات الصوتية، عناوين رئيسية وفرعية، وملف Word يخرج كما اخترت تماماً.</p>
+          <button class="btn primary hero-cta" id="btn-new">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            مشروع جديد
+          </button>
+          <div class="hero-features">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              املاء فوري
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              ملفات صوتية
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              تصدير Word
+            </span>
+          </div>
+        </div>
+
+        <div class="home-content">
+          <div class="section-title">
+            <h2>مشاريعي</h2>
+            <span id="projects-count"></span>
+          </div>
+          <div id="projects-list" class="projects-list"></div>
+
+          <div class="how-card">
+            <div class="how-head">
+              <span class="eyebrow">ثلاث خطوات</span>
+              <h3>من الصوت إلى مستند جاهز</h3>
+            </div>
+            <ol class="how-steps">
+              <li>
+                <span class="how-num">1</span>
+                <div><strong>أعدّ المستند</strong><p>عنوان البحث، أحجام الخطوط، الألوان، وأوامر العناوين.</p></div>
+              </li>
+              <li>
+                <span class="how-num">2</span>
+                <div><strong>تحدّث أو ارفع تسجيلاً</strong><p>قل «عنوان رئيسي» أو «نص عادي» ليتغيّر التنسيق تلقائياً.</p></div>
+              </li>
+              <li>
+                <span class="how-num">3</span>
+                <div><strong>نزّل ملف Word</strong><p>عناوين مستقلة، اتجاه عربي سليم، ونص فرنسي متناسق.</p></div>
+              </li>
+            </ol>
+          </div>
+
+          <footer class="home-footer">
+            <span>قلم — رفيقك في كتابة البحث</span>
+            <button class="text-btn" id="home-help">كيف يعمل؟</button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== إعداد المستند ===================== -->
+    <section class="screen" id="screen-setup">
+      <header class="setup-top">
+        <button class="icon-btn" id="setup-close" aria-label="العودة للرئيسية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+        <div class="setup-progress-wrap">
+          <div class="setup-progress-label"><span>إعداد المستند</span><span id="setup-step-label">1 من 5</span></div>
+          <div class="progress-track"><div class="progress-fill" id="setup-progress"></div></div>
+        </div>
+        <span class="setup-mini-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+        </span>
+      </header>
+
+      <div class="setup-scroll" id="setup-scroll">
+        <form id="setup-form" novalidate>
+          <div class="step" data-step="0">
+            <div class="step-head">
+              <span class="eyebrow">الخطوة الأولى</span>
+              <h2>معلومات البحث</h2>
+              <p>هذه البيانات ستُستخدم في رأس مستند Word.</p>
+            </div>
+            <label class="field">
+              <span>عنوان البحث <em>*</em></span>
+              <input id="setup-title" type="text" autocomplete="off" placeholder="مثال: أثر الذكاء الاصطناعي في التعليم" maxlength="160">
+              <small class="field-error" id="setup-title-error" hidden>يرجى كتابة عنوان البحث للمتابعة.</small>
+            </label>
+            <label class="field">
+              <span>اسم الكاتب <small>اختياري</small></span>
+              <input id="setup-author" type="text" autocomplete="off" placeholder="الاسم الكامل" maxlength="80">
+            </label>
+            <div class="note">
+              <span class="note-icon">◈</span>
+              <p>سيظهر العنوان في منتصف الصفحة الأولى، ويمكنك تغييره لاحقاً من داخل المحرر.</p>
+            </div>
+          </div>
+
+          <div class="step" data-step="1">
+            <div class="step-head">
+              <span class="eyebrow">الخطوة الثانية</span>
+              <h2>أحجام الخطوط</h2>
+              <p>حدّد حجم كل نوع من المقاطع. هذه القيم ستُطبّق في ملف Word.</p>
+            </div>
+            <div class="size-list">
+              <div class="size-row">
+                <div class="size-meta"><span>عنوان المستند</span><small>يظهر في أعلى الصفحة</small></div>
+                <output class="size-value" data-for="size-title">24 pt</output>
+                <input type="range" id="size-title" min="14" max="40" step="1" aria-label="حجم عنوان المستند">
+              </div>
+              <div class="size-row">
+                <div class="size-meta"><span>العنوان الرئيسي</span><small>مثل: المقدمة، الخاتمة</small></div>
+                <output class="size-value" data-for="size-h1">18 pt</output>
+                <input type="range" id="size-h1" min="12" max="32" step="1" aria-label="حجم العنوان الرئيسي">
+              </div>
+              <div class="size-row">
+                <div class="size-meta"><span>العنوان الثانوي</span><small>مثل: أهمية الدراسة</small></div>
+                <output class="size-value" data-for="size-h2">15 pt</output>
+                <input type="range" id="size-h2" min="11" max="28" step="1" aria-label="حجم العنوان الثانوي">
+              </div>
+              <div class="size-row">
+                <div class="size-meta"><span>النص العادي</span><small>فقرات البحث</small></div>
+                <output class="size-value" data-for="size-body">13 pt</output>
+                <input type="range" id="size-body" min="9" max="22" step="1" aria-label="حجم النص العادي">
+              </div>
+            </div>
+            <div class="preview-block">
+              <div class="preview-head"><span>معاينة مباشرة</span><span class="preview-tag" id="preview-font-tag">Traditional Arabic</span></div>
+              <div class="paper-preview" id="preview-sizes"></div>
+            </div>
+          </div>
+
+          <div class="step" data-step="2">
+            <div class="step-head">
+              <span class="eyebrow">الخطوة الثالثة</span>
+              <h2>الألوان والخط</h2>
+              <p>اختر لون كل نوع، ونوع الخط المستخدم في المستند كله.</p>
+            </div>
+            <div class="color-list">
+              <label class="color-row">
+                <span class="color-meta"><span>عنوان المستند</span><small>لون العنوان في الأعلى</small></span>
+                <span class="color-hex" data-hex="color-title">#0B4F47</span>
+                <input type="color" id="color-title" aria-label="لون عنوان المستند">
+              </label>
+              <label class="color-row">
+                <span class="color-meta"><span>العنوان الرئيسي</span><small>العناوين الرئيسية</small></span>
+                <span class="color-hex" data-hex="color-h1">#0B6B5F</span>
+                <input type="color" id="color-h1" aria-label="لون العنوان الرئيسي">
+              </label>
+              <label class="color-row">
+                <span class="color-meta"><span>العنوان الثانوي</span><small>العناوين الفرعية</small></span>
+                <span class="color-hex" data-hex="color-h2">#A97D24</span>
+                <input type="color" id="color-h2" aria-label="لون العنوان الثانوي">
+              </label>
+              <label class="color-row">
+                <span class="color-meta"><span>النص العادي</span><small>فقرات البحث</small></span>
+                <span class="color-hex" data-hex="color-body">#24312E</span>
+                <input type="color" id="color-body" aria-label="لون النص العادي">
+              </label>
+            </div>
+            <label class="field">
+              <span>نوع الخط</span>
+              <select id="font-family">
+                <option value="Traditional Arabic">Traditional Arabic — تقليدي</option>
+                <option value="Simplified Arabic">Simplified Arabic — مبسّط</option>
+                <option value="Sakkal Majalla">Sakkal Majalla — مجلة</option>
+                <option value="Amiri">Amiri — نسخ فاخر</option>
+                <option value="Arial">Arial — حديث</option>
+                <option value="Tahoma">Tahoma — واضح</option>
+                <option value="Times New Roman">Times New Roman — أكاديمي</option>
+              </select>
+              <small class="field-hint">اختر خطاً متوفراً على حاسوبك عند فتح الملف. الخطوط العربية التقليدية هي الأنسب للأبحاث.</small>
+            </label>
+            <div class="preview-block">
+              <div class="preview-head"><span>معاينة مباشرة</span><span class="preview-tag" id="preview-color-tag">ألوانك</span></div>
+              <div class="paper-preview" id="preview-colors"></div>
+            </div>
+          </div>
+
+          <div class="step" data-step="3">
+            <div class="step-head">
+              <span class="eyebrow">الخطوة الرابعة</span>
+              <h2>أوامر العناوين الصوتية</h2>
+              <p>عند نطق أي عبارة منها أثناء الإملاء، يبدأ التطبيق مقطعاً جديداً بالنوع المناسب.</p>
+            </div>
+            <div class="command-card">
+              <div class="command-row">
+                <span class="cmd-badge h1">H1</span>
+                <label class="field compact"><span>عبارة العنوان الرئيسي</span><input id="cmd-h1" type="text" maxlength="40" value="عنوان رئيسي"></label>
+              </div>
+              <div class="command-row">
+                <span class="cmd-badge h2">H2</span>
+                <label class="field compact"><span>عبارة العنوان الثانوي</span><input id="cmd-h2" type="text" maxlength="40" value="عنوان ثانوي"></label>
+              </div>
+              <div class="command-row">
+                <span class="cmd-badge p">نص</span>
+                <label class="field compact"><span>عبارة النص العادي</span><input id="cmd-p" type="text" maxlength="40" value="نص عادي"></label>
+              </div>
+              <button type="button" class="text-btn" id="reset-commands">استعادة العبارات الافتراضية</button>
+            </div>
+            <div class="note">
+              <span class="note-icon">◈</span>
+              <p>قل العبارة وحدها ثم تابع كلامك، أو قل العبارة ثم النص في نفس الجملة: «عنوان رئيسي المقدمة». بعد العنوان ينتقل التطبيق تلقائياً إلى سطر جديد.</p>
+            </div>
+            <div class="voice-example">
+              <span class="voice-example-label">مثال منطوق</span>
+              <p>«<b>عنوان رئيسي</b> المقدمة <b>نص عادي</b> يشهد العالم تطوراً...»</p>
+            </div>
+          </div>
+
+          <div class="step" data-step="4">
+            <div class="step-head">
+              <span class="eyebrow">الخطوة الخامسة</span>
+              <h2>مراجعة أخيرة</h2>
+              <p>تأكد من الإعدادات، ثم ابدأ الكتابة. يمكنك تعديلها لاحقاً.</p>
+            </div>
+            <div class="preview-block final">
+              <div class="preview-head"><span>شكل مستندك في Word</span><span class="preview-tag">A4</span></div>
+              <div class="paper-preview" id="preview-final"></div>
+            </div>
+            <div class="summary-card" id="setup-summary"></div>
+          </div>
+        </form>
+      </div>
+
+      <footer class="setup-footer">
+        <button class="btn ghost" id="setup-prev" type="button">السابق</button>
+        <button class="btn primary" id="setup-next" type="button">التالي</button>
+      </footer>
+    </section>
+
+    <!-- ===================== المحرر ===================== -->
+    <section class="screen" id="screen-editor">
+      <header class="editor-top">
+        <button class="icon-btn" id="editor-back" aria-label="العودة إلى مشاريعي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+        <div class="editor-title">
+          <span>المستند</span>
+          <strong id="editor-title-label">بحث جديد</strong>
+        </div>
+        <button class="word-btn" id="editor-export" aria-label="تصدير إلى Word">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+          <span>Word</span>
+        </button>
+        <button class="icon-btn" id="editor-menu" aria-label="خيارات المستند">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="19" r="1.6"></circle></svg>
+        </button>
+      </header>
+
+      <div class="editor-scroll" id="editor-scroll">
+        <div class="paper" id="paper">
+          <div class="paper-head">
+            <span class="paper-eyebrow">مسودة البحث</span>
+            <input class="doc-title-line" id="doc-title" type="text" placeholder="عنوان البحث" maxlength="160" aria-label="عنوان البحث">
+            <div class="doc-author" id="doc-author"></div>
+          </div>
+          <div class="blocks" id="blocks"></div>
+          <button class="add-block" id="add-block" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            إضافة مقطع
+          </button>
+          <div class="paper-meta">
+            <span id="word-count">0 كلمة</span>
+            <span id="save-status">محفوظ</span>
+          </div>
+        </div>
+        <p class="editor-hintline">اضغط Enter بعد العنوان لينزل النص في سطر جديد، ويمكنك تعديل أي مقطع في أي وقت.</p>
+      </div>
+
+      <div class="capture-dock" id="capture-dock">
+        <div class="type-chips" id="type-chips" role="group" aria-label="نوع المقطع القادم">
+          <button type="button" data-type="h1">عنوان رئيسي</button>
+          <button type="button" data-type="h2">عنوان ثانوي</button>
+          <button type="button" data-type="p" class="active">نص عادي</button>
+        </div>
+
+        <div class="interim" id="interim" hidden>
+          <span class="interim-dot"></span>
+          <p id="interim-text"></p>
+        </div>
+
+        <div class="capture-main">
+          <button class="mic-btn" id="mic-btn" type="button" aria-label="بدء الإملاء">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2.5" width="6" height="11" rx="3"></rect>
+              <path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path>
+            </svg>
+            <svg class="stop-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>
+          </button>
+          <div class="capture-text">
+            <strong id="mic-label">اضغط وابدأ الإملاء</strong>
+            <span id="mic-sub">سيُكتب الكلام في المقطع المحدد</span>
+          </div>
+          <button class="upload-btn" id="upload-btn" type="button" aria-label="رفع ملف صوتي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path>
+              <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="capture-extra">
+          <label class="lang-select">
+            <span>لغة الإملاء</span>
+            <select id="lang-select">
+              <option value="ar-SA">العربية — السعودية</option>
+              <option value="ar-MA">العربية — المغرب</option>
+              <option value="ar-EG">العربية — مصر</option>
+              <option value="ar-DZ">العربية — الجزائر</option>
+              <option value="ar-TN">العربية — تونس</option>
+              <option value="fr-FR">الفرنسية</option>
+              <option value="en-US">الإنجليزية</option>
+            </select>
+          </label>
+          <span class="rec-status" id="rec-status">جاهز</span>
+        </div>
+
+        <input type="file" id="file-input" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.mp4" hidden>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== نافذة التفريغ ===================== -->
+  <div class="overlay" id="overlay-transcribe" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tr-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div><span class="eyebrow">تحويل الصوت إلى نص</span><h3 id="tr-title">تفريغ الملف الصوتي</h3></div>
+        <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="file-chip">
+        <span class="file-chip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        </span>
+        <div><strong id="tr-filename">ملف صوتي</strong><span id="tr-filesize"></span></div>
+      </div>
+
+      <form id="transcribe-form">
+        <label class="field">
+          <span>مفتاح OpenAI API</span>
+          <div class="password-wrap">
+            <input id="tr-key" type="password" autocomplete="off" placeholder="sk-..." spellcheck="false">
+            <button type="button" class="reveal-btn" id="tr-reveal" aria-label="إظهار المفتاح">إظهار</button>
+          </div>
+          <small class="field-hint">يُستخدم لتفريغ الصوت عبر Whisper، ويبقى محفوظاً على جهازك فقط. <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">احصل على مفتاح</a></small>
+        </label>
+        <label class="check-row"><input type="checkbox" id="tr-remember" checked><span>تذكّر المفتاح على هذا الجهاز</span></label>
+
+        <div class="two-col">
+          <label class="field"><span>لغة التسجيل</span>
+            <select id="tr-lang">
+              <option value="ar">العربية</option>
+              <option value="fr">الفرنسية</option>
+              <option value="en">الإنجليزية</option>
+              <option value="">كشف تلقائي</option>
+            </select>
+          </label>
+          <label class="field"><span>طراز التفريغ</span>
+            <input id="tr-model" type="text" value="whisper-1" spellcheck="false">
+          </label>
+        </div>
+
+        <details class="advanced">
+          <summary>إعدادات متقدمة</summary>
+          <label class="field compact"><span>عنوان الخدمة (Base URL)</span><input id="tr-base" type="text" value="https://api.openai.com/v1" spellcheck="false"></label>
+          <p class="field-hint">يمكنك استخدام خدمة متوافقة مع Whisper، بشرط أن تدعم الطلبات من المتصفح.</p>
+        </details>
+
+        <div class="form-error" id="tr-error" hidden></div>
+        <div class="progress-box" id="tr-progress" hidden>
+          <span class="spinner"></span>
+          <div><strong id="tr-progress-text">جارٍ رفع الملف…</strong><span id="tr-elapsed">0 ثانية</span></div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="btn ghost" data-close>إلغاء</button>
+          <button type="submit" class="btn primary" id="tr-submit">ابدأ التفريغ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== نافذة التصدير ===================== -->
+  <div class="overlay" id="overlay-export" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="export-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div><span class="eyebrow">ملف جاهز للتنزيل</span><h3 id="export-title">تصدير إلى Word</h3></div>
+        <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="export-form">
+        <label class="field"><span>اسم الملف</span><input id="export-filename" type="text" maxlength="120" placeholder="عنوان البحث"></label>
+        <label class="check-row"><input type="checkbox" id="export-author" checked><span>تضمين اسم الكاتب تحت العنوان</span></label>
+        <div class="export-summary" id="export-summary"></div>
+        <div class="form-error" id="export-error" hidden></div>
+        <div class="progress-box" id="export-progress" hidden><span class="spinner"></span><div><strong>جارٍ إنشاء ملف Word…</strong><span>لحظات فقط</span></div></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn ghost" data-close>إلغاء</button>
+          <button type="submit" class="btn primary" id="export-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+            تنزيل ملف Word
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== إعدادات المستند ===================== -->
+  <div class="overlay" id="overlay-doc-settings" hidden>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="doc-settings-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div><span class="eyebrow">خصائص التنسيق</span><h3 id="doc-settings-title">إعدادات المستند</h3></div>
+        <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="doc-settings-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== إعدادات التطبيق ===================== -->
+  <div class="overlay" id="overlay-app-settings" hidden>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="app-settings-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div><span class="eyebrow">عام</span><h3 id="app-settings-title">إعدادات التطبيق</h3></div>
+        <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="app-settings-form">
+        <label class="field">
+          <span>مفتاح OpenAI API</span>
+          <div class="password-wrap">
+            <input id="app-key" type="password" autocomplete="off" placeholder="sk-..." spellcheck="false">
+            <button type="button" class="reveal-btn" id="app-reveal" aria-label="إظهار المفتاح">إظهار</button>
+          </div>
+          <small class="field-hint">مطلوب فقط لتفريغ الملفات الصوتية. الإملاء المباشر يستخدم محرك الجهاز مجاناً.</small>
+        </label>
+        <div class="two-col">
+          <label class="field"><span>طراز Whisper</span><input id="app-model" type="text" value="whisper-1" spellcheck="false"></label>
+          <label class="field"><span>اللغة الافتراضية</span>
+            <select id="app-lang">
+              <option value="ar-SA">العربية — السعودية</option>
+              <option value="ar-MA">العربية — المغرب</option>
+              <option value="ar-EG">العربية — مصر</option>
+              <option value="ar-DZ">العربية — الجزائر</option>
+              <option value="ar-TN">العربية — تونس</option>
+              <option value="fr-FR">الفرنسية</option>
+              <option value="en-US">الإنجليزية</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>عنوان خدمة التفريغ</span><input id="app-base" type="text" value="https://api.openai.com/v1" spellcheck="false"></label>
+        <div class="note">
+          <span class="note-icon">◈</span>
+          <p>مفتاحك يبقى في ذاكرة هذا المتصفح ولا يُرسل إلا إلى خدمة التفريغ التي تحددها.</p>
+        </div>
+        <button type="button" class="install-btn" id="install-app" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          تثبيت التطبيق على الشاشة الرئيسية
+        </button>
+        <div class="sheet-actions">
+          <button type="button" class="btn ghost" data-close>إغلاق</button>
+          <button type="submit" class="btn primary">حفظ الإعدادات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== قائمة المستند ===================== -->
+  <div class="overlay" id="overlay-menu" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div><span class="eyebrow">المستند الحالي</span><h3 id="menu-title">خيارات</h3></div>
+        <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="menu-list">
+        <button class="menu-item" type="button" data-menu="export">
+          <span class="menu-icon word">W</span><span><strong>تصدير إلى Word</strong><small>ملف .docx بالتنسيق المختار</small></span>
+        </button>
+        <button class="menu-item" type="button" data-menu="txt">
+          <span class="menu-icon">TXT</span><span><strong>تصدير نص عادي</strong><small>ملف .txt للنسخ الاحتياطي</small></span>
+        </button>
+        <button class="menu-item" type="button" data-menu="doc-settings">
+          <span class="menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+          </span><span><strong>إعدادات المستند</strong><small>الأحجام، الألوان، وأوامر الصوت</small></span>
+        </button>
+        <button class="menu-item" type="button" data-menu="app-settings">
+          <span class="menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"></path></svg>
+          </span><span><strong>إعدادات التطبيق</strong><small>مفتاح Whisper واللغة الافتراضية</small></span>
+        </button>
+        <button class="menu-item" type="button" data-menu="help">
+          <span class="menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.7-1.5 1.2-1.5 2.5"></path><circle cx="12" cy="17" r=".7" fill="currentColor"></circle></svg>
+          </span><span><strong>المساعدة</strong><small>أوامر الصوت وطريقة التصدير</small></span>
+        </button>
+        <button class="menu-item danger" type="button" data-menu="delete">
+          <span class="menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg>
+          </span><span><strong>حذف المشروع</strong><small>لا يمكن التراجع عن هذه الخطوة</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== المساعدة ===================== -->
+  <div class="overlay" id="overlay-help" hidden>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div><span class="eyebrow">دليل سريع</span><h3 id="help-title">كيف يعمل قلم؟</h3></div>
+        <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="help-body">
+        <section>
+          <h4>الإملاء المباشر</h4>
+          <p>اضغط زر الميكروفون الكبير وابدأ الكلام. يظهر ما تسمعه الأداة أثناء التحدث، ويُثبّت النص عند التوقف. زر الإيقاف يعيدك للتحرير.</p>
+        </section>
+        <section>
+          <h4>رفع ملف صوتي</h4>
+          <p>اضغط زر الرفع، اختر ملفاً صوتياً (حتى 25 م.ب)، وأدخل مفتاح OpenAI API عند الطلب. يُفرّغ الملف عبر Whisper ثم يُدرج في المستند.</p>
+        </section>
+        <section>
+          <h4>أوامر العناوين</h4>
+          <p>أثناء الإملاء قل «عنوان رئيسي» ثم العنوان، أو «عنوان ثانوي» ثم العنوان. لإنهاء العنوان والعودة للنص قل «نص عادي»، أو انتظر لحظة وسينتقل التطبيق تلقائياً إلى سطر جديد. يمكنك أيضاً اختيار نوع المقطع يدوياً من الأزرار فوق الميكروفون.</p>
+        </section>
+        <section>
+          <h4>التنسيق في Word</h4>
+          <p>كل مقطع يُصدّر كفقرة مستقلة. تُطبّق أحجام وألوان الخطوط التي اخترتها على Title وH1 وH2 والنص العادي. الاتجاه عربي من اليمين لليسار، والنص الفرنسي يُعرض باتجاهه الصحيح داخل الفقرة العربية.</p>
+        </section>
+        <section>
+          <h4>الخصوصية</h4>
+          <p>المشاريع ومفتاح API محفوظان في متصفح جهازك. لا يُرسل الصوت إلى أي خدمة إلا عند اختيار تفريغ ملف صوتي، وحينها يُرسل إلى خدمة Whisper التي حددتها.</p>
+        </section>
+        <div class="help-tip">على iPhone: أضف التطبيق للشاشة الرئيسية من زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ليعمل كتطبيق مستقل.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== تأكيد ===================== -->
+  <div class="overlay" id="overlay-confirm" hidden>
+    <div class="sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="confirm-icon" id="confirm-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg>
+      </div>
+      <h3 id="confirm-title">تأكيد</h3>
+      <p id="confirm-message"></p>
+      <div class="sheet-actions">
+        <button class="btn ghost" type="button" id="confirm-cancel">إلغاء</button>
+        <button class="btn danger" type="button" id="confirm-ok">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/docx.umd.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

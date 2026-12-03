@@ -1,0 +1,44 @@
+{
+  "name": "قلم — اكتب بصوتك وصدّر إلى Word",
+  "short_name": "قلم",
+  "description": "تطبيق عربي للكتابة بالصوت: إملاء مباشر، تفريغ الملفات الصوتية، عناوين رئيسية وفرعية، وتصدير بحثك إلى ملف Word جاهز.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f3efe6",
+  "theme_color": "#0b5248",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مشروع جديد",
+      "short_name": "جديد",
+      "description": "ابدأ بحثاً جديداً بالإملاء الصوتي",
+      "url": "./index.html?action=new",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

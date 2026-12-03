@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اختبار استجابة قلم</title>
+<style>
+  body { margin: 0; padding: 20px; font-family: Tahoma, sans-serif; background: #22282a; color: #eee; }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  .row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .device { background: #111; border-radius: 26px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .device .label { font-size: 12px; color: #9fb; padding: 6px 4px 8px; text-align: center; }
+  iframe { border: 0; border-radius: 14px; background: #f3efe6; display: block; }
+</style>
+</head>
+<body>
+  <h1>اختبار استجابة واجهة قلم</h1>
+  <div class="row">
+    <div class="device">
+      <div class="label">360 × 640 — هاتف صغير</div>
+      <iframe id="f360" src="../index.html" width="360" height="640"></iframe>
+    </div>
+    <div class="device">
+      <div class="label">390 × 844 — iPhone</div>
+      <iframe id="f390" src="../index.html" width="390" height="844"></iframe>
+    </div>
+    <div class="device">
+      <div class="label">430 × 932 — هاتف كبير</div>
+      <iframe id="f430" src="../index.html" width="430" height="932"></iframe>
+    </div>
+  </div>
+</body>
+</html>
