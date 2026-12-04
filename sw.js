@@ -4,7 +4,7 @@
    ========================================================= */
 'use strict';
 
-const CACHE = 'qalam-static-v5';
+const CACHE = 'qalam-static-v6';
 
 const PRECACHE = [
   './',
