@@ -177,7 +177,8 @@ svg { display: block; }
   justify-content: space-between;
   gap: 10px 16px;
   flex-wrap: wrap;
-  margin: 0 0 14px;
+  width: min(calc(100% - 24px), 680px);
+  margin: calc(14px + var(--safe-top)) auto 12px;
   padding: 14px 18px;
   border-radius: 18px;
   border: 1px solid #d8b15a;

@@ -2391,7 +2391,9 @@
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => { /* ignore */ });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(reg => reg.update().catch(() => { /* ignore */ }))
+        .catch(() => { /* ignore */ });
     });
   }
 

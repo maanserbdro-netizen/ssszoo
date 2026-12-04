@@ -14,7 +14,48 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="قلم">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=8">
+  <!-- تنسيق حرج لشارة صاحب الموقع: يضمن ظهورها بالشكل الصحيح حتى لو كان ملف CSS القديم مخزّناً مؤقتاً -->
+  <style>
+    .owner-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      width: min(calc(100% - 24px), 680px);
+      margin: calc(14px + var(--safe-top)) auto 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid #d8b15a;
+      background: linear-gradient(135deg, #f6e3ab 0%, #ecd07a 45%, #ddb65a 100%);
+      box-shadow: 0 14px 30px -18px rgba(120, 83, 16, .55), inset 0 1px 0 rgba(255, 255, 255, .7);
+      max-width: 100%;
+    }
+    .owner-banner-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(63, 42, 4, .12);
+      border: 1px solid rgba(63, 42, 4, .16);
+      font-size: 12px;
+      font-weight: 800;
+      color: #5b3d07;
+      white-space: nowrap;
+      letter-spacing: .2px;
+    }
+    .owner-banner-name {
+      font-size: clamp(24px, 7vw, 34px);
+      font-weight: 800;
+      color: #2a1b03;
+      letter-spacing: .8px;
+      line-height: 1.1;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    }
+  </style>
 </head>
 <body>
   <div id="app">
@@ -623,6 +664,6 @@
   <div id="toasts" aria-live="polite"></div>
 
   <script src="js/docx.umd.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

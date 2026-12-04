@@ -4,14 +4,14 @@
    ========================================================= */
 'use strict';
 
-const CACHE = 'qalam-static-v7';
+const CACHE = 'qalam-static-v8';
 
 const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css',
-  './js/app.js',
+  './css/styles.css?v=8',
+  './js/app.js?v=8',
   './js/docx.umd.js',
   './assets/fonts.css',
   './assets/amiri-400-arabic.woff2',
@@ -67,13 +67,22 @@ self.addEventListener('fetch', event => {
   const isNavigation = request.mode === 'navigate' ||
     (request.headers.get('accept') || '').includes('text/html');
 
+  // الصفحة وملفات الواجهة الحرجة يجب أن تأتي من الشبكة مباشرةً،
+  // متجاوزةً ذاكرة HTTP المؤقتة، حتى يظهر أي تحديث فور نشره.
+  const isCritical = url.pathname.endsWith('/css/styles.css') ||
+    url.pathname.endsWith('/js/app.js');
+
+  const network = (isNavigation || isCritical)
+    ? fetch(request, { cache: 'no-store' })
+    : fetch(request);
+
   event.respondWith(
-    fetch(request)
+    network
       .then(response => {
         putInCache(request, response);
         return response;
       })
-      .catch(() => caches.match(request, { ignoreSearch: isNavigation })
+      .catch(() => caches.match(request, { ignoreSearch: true })
         .then(hit => hit || (isNavigation ? caches.match('./index.html') : undefined))
         .then(hit => hit || new Response('غير متاح دون اتصال', {
           status: 503,
